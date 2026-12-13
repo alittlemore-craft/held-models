@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "smoke_screens:item/smoke_cartridge"
+    }
+  },
+  "textures": {
+    "particle": "smoke_screens:item/smoke_cartridge"
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/smoke_screens/smoke_cartridge"
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/smoke_screens/smoke_cartridge"
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/smoke_screens/smoke_cartridge"
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/smoke_screens/smoke_cartridge"
+    }
+  }
+}

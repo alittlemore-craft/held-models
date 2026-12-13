@@ -1,0 +1,73 @@
+{
+  "parent": "smoke_screens:item/volume/smoke_disperser",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        -9,
+        -23,
+        -28
+      ],
+      "translation": [
+        -0.7779,
+        5.6768,
+        0.0739
+      ],
+      "scale": [
+        0.54,
+        0.54,
+        0.54
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -9,
+        -23,
+        -28
+      ],
+      "translation": [
+        -0.7779,
+        5.6768,
+        0.0739
+      ],
+      "scale": [
+        0.54,
+        0.54,
+        0.54
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        3,
+        -33,
+        -25
+      ],
+      "translation": [
+        0.6086,
+        1.5335,
+        0.4762
+      ],
+      "scale": [
+        0.54,
+        0.54,
+        0.54
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        3,
+        -33,
+        -25
+      ],
+      "translation": [
+        0.6086,
+        1.5335,
+        0.4762
+      ],
+      "scale": [
+        0.54,
+        0.54,
+        0.54
+      ]
+    }
+  }
+}

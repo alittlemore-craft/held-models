@@ -1,0 +1,59 @@
+newmtl brass
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl brass_end
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl cork
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl cork_end
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl violet
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl violet_edge
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl meniscus
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl foot_shadow
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl glass_clear
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl glass_side
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl glass_glint
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
+
+newmtl glass_rim
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/smoke_screens/slipstep_phial
