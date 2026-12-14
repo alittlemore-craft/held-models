@@ -2,6 +2,13 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## 0.1.0.alpha.5
+
+- Add hand models for stone, iron, golden, diamond and netherite pickaxes, axes, shovels, hoes and swords. Each sword keeps its own setting under Weapons and ammunition.
+- Add hand models for the fishing rod, carrot on a stick and warped fungus on a stick. The carrot gets shorter as the rod wears out.
+- Add hand models for the brush, shears and name tag. Naming a tag adds writing. Dinnerbone and Grumm turn the tag upside down. With Punchy, the tag swings from the grip.
+- Add hand models for flint, flint and steel, and firework rockets. With Punchy, the leading hand holds the steel while the other hand raises the flint.
+
 ## 0.1.0.alpha.4
 
 - Add hand models for the wooden pickaxe, axe, shovel, hoe and sword. Each keeps its existing setting and inventory icon.

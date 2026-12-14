@@ -1,0 +1,25 @@
+{
+  "parent": "held_models:item/embers/flint_and_steel",
+  "visibility": {
+    "flake": false
+  },
+  "display": {
+    "thirdperson_lefthand": {
+      "rotation": [
+        15.35,
+        64.67,
+        8.85
+      ],
+      "translation": [
+        -1.48,
+        5.32,
+        -0.35
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    }
+  }
+}

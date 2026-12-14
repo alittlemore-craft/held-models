@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/utility/named_tag.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/utility"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        9,
+        -24,
+        180
+      ],
+      "translation": [
+        0,
+        2.533421,
+        0.401254
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        9,
+        -24,
+        180
+      ],
+      "translation": [
+        0,
+        2.533421,
+        0.401254
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -24,
+        180
+      ],
+      "translation": [
+        0,
+        2.475,
+        0.0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -24,
+        180
+      ],
+      "translation": [
+        0,
+        2.475,
+        0.0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    }
+  }
+}

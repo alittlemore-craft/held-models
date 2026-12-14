@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/diamond_shovel/mesh.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/diamond_shovel"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0.99757,
+        0
+      ],
+      "translation": [
+        -0.23,
+        1.04,
+        2.12
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        5,
+        0.99757,
+        -3
+      ],
+      "translation": [
+        -0.52,
+        2.1,
+        -1.65
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0.99757,
+        0
+      ],
+      "translation": [
+        -0.23,
+        1.04,
+        2.12
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        5,
+        0.99757,
+        3
+      ],
+      "translation": [
+        -0.52,
+        2.1,
+        -1.65
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    }
+  }
+}

@@ -11,6 +11,40 @@ import org.jetbrains.annotations.Nullable;
 final class VanillaHeldModels {
   private static final Set<ResourceLocation> REPLACEMENTS =
       Set.of(
+          vanilla("brush"),
+          vanilla("carrot_on_a_stick"),
+          vanilla("diamond_axe"),
+          vanilla("diamond_hoe"),
+          vanilla("diamond_pickaxe"),
+          vanilla("diamond_shovel"),
+          vanilla("diamond_sword"),
+          vanilla("firework_rocket"),
+          vanilla("fishing_rod"),
+          vanilla("flint"),
+          vanilla("flint_and_steel"),
+          vanilla("golden_axe"),
+          vanilla("golden_hoe"),
+          vanilla("golden_pickaxe"),
+          vanilla("golden_shovel"),
+          vanilla("golden_sword"),
+          vanilla("iron_axe"),
+          vanilla("iron_hoe"),
+          vanilla("iron_pickaxe"),
+          vanilla("iron_shovel"),
+          vanilla("iron_sword"),
+          vanilla("name_tag"),
+          vanilla("netherite_axe"),
+          vanilla("netherite_hoe"),
+          vanilla("netherite_pickaxe"),
+          vanilla("netherite_shovel"),
+          vanilla("netherite_sword"),
+          vanilla("shears"),
+          vanilla("stone_axe"),
+          vanilla("stone_hoe"),
+          vanilla("stone_pickaxe"),
+          vanilla("stone_shovel"),
+          vanilla("stone_sword"),
+          vanilla("warped_fungus_on_a_stick"),
           vanilla("wooden_axe"),
           vanilla("wooden_hoe"),
           vanilla("wooden_pickaxe"),
@@ -83,6 +117,7 @@ final class VanillaHeldModels {
 
   static @Nullable ResourceLocation builtInOwner(ResourceLocation resource) {
     String path = resource.getPath();
+    if (path.startsWith("items/")) return refinedOwner(resource);
     if (!resource.getNamespace().equals("minecraft")
         || !path.startsWith("models/item/")
         || !path.endsWith(".json")) return null;

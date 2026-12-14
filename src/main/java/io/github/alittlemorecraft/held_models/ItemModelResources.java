@@ -19,6 +19,8 @@ import net.minecraft.server.packs.resources.IoSupplier;
 public final class ItemModelResources {
   private static final String BUILT_IN = "mod/" + HeldModelsMod.MODEL_PACK;
   private static final String REFINED_TOOLS = "file/Refined Tools 3.0.zip";
+  private static final ResourceLocation BRUSH_OVERRIDE =
+      ResourceLocation.withDefaultNamespace("modefite_items_override/brush.json");
   private static final ResourceLocation REFINED_TOOL =
       ResourceLocation.withDefaultNamespace("items/iron_pickaxe.json");
   private static final ResourceLocation REFINED_TOTEM =
@@ -81,8 +83,12 @@ public final class ItemModelResources {
             return item != null && !items.contains(item);
           });
     }
+    // Modefite loads the older pack brush override after items/. Its children still
+    // supply the three Better Archeology brushes.
+    if (master && pack.packId().equals("file/aeroscapes-reimagine-refined-compat"))
+      return hideResources(pack, BRUSH_OVERRIDE::equals);
     if (!isRefinedTools(pack)) return pack;
-    return new FilteredPack(
+    return hideResources(
         pack,
         resource -> {
           if (!master) return true;
@@ -90,20 +96,18 @@ public final class ItemModelResources {
           var item = VanillaHeldModels.refinedOwner(resource);
           return item != null
               && (VanillaHeldModels.replacesRefinedModel(item) || !items.contains(item));
-        },
-        true);
+        });
   }
 
   /** Filters client resources while retaining their pack identity and close ownership. */
   public static PackResources hideResources(
       PackResources pack, Predicate<ResourceLocation> filter) {
-    return new FilteredPack(pack, Objects.requireNonNull(filter), false);
+    return new FilteredPack(pack, Objects.requireNonNull(filter));
   }
 
   private record Selection(boolean refinedTools, boolean master, Set<ResourceLocation> items) {}
 
-  private record FilteredPack(
-      PackResources original, Predicate<ResourceLocation> filter, boolean refineModel)
+  private record FilteredPack(PackResources original, Predicate<ResourceLocation> filter)
       implements PackResources {
     private boolean hidden(PackType type, ResourceLocation location) {
       return type == PackType.CLIENT_RESOURCES && filter.test(location);
@@ -116,9 +120,7 @@ public final class ItemModelResources {
 
     @Override
     public IoSupplier<InputStream> getResource(PackType type, ResourceLocation location) {
-      return hidden(type, location)
-          ? null
-          : adapt(type, location, original.getResource(type, location));
+      return hidden(type, location) ? null : original.getResource(type, location);
     }
 
     @Override
@@ -128,15 +130,8 @@ public final class ItemModelResources {
           namespace,
           path,
           (location, supplier) -> {
-            if (!hidden(type, location)) output.accept(location, adapt(type, location, supplier));
+            if (!hidden(type, location)) output.accept(location, supplier);
           });
-    }
-
-    private IoSupplier<InputStream> adapt(
-        PackType type, ResourceLocation location, IoSupplier<InputStream> supplier) {
-      return refineModel && type == PackType.CLIENT_RESOURCES
-          ? FlintAndSteelModelRepair.adapt(location, supplier)
-          : supplier;
     }
 
     @Override

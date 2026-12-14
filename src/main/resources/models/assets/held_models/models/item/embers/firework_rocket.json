@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/embers/firework_rocket.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/embers"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        13,
+        -25,
+        0
+      ],
+      "translation": [
+        0.05325,
+        1.024223,
+        0.119262
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        13,
+        -25,
+        0
+      ],
+      "translation": [
+        0.05325,
+        1.024223,
+        0.119262
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        8,
+        -16,
+        -5
+      ],
+      "translation": [
+        0.491869,
+        5.772111,
+        0.953645
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        8,
+        -16,
+        -5
+      ],
+      "translation": [
+        0.491869,
+        5.772111,
+        0.953645
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    }
+  }
+}

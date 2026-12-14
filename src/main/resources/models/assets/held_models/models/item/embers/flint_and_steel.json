@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/embers/flint_and_steel.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/embers"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        38.52,
+        -58.77,
+        30.95
+      ],
+      "translation": [
+        -2.06,
+        5.1,
+        -0.28
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        15.35,
+        64.67,
+        8.85
+      ],
+      "translation": [
+        -2.2,
+        5.09,
+        -0.35
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        2,
+        -19,
+        -6
+      ],
+      "translation": [
+        0.606568,
+        5.911361,
+        0.356152
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        2,
+        -19,
+        -6
+      ],
+      "translation": [
+        0.606568,
+        5.911361,
+        0.356152
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    }
+  }
+}

@@ -30,6 +30,11 @@ import org.jetbrains.annotations.Nullable;
 @EventBusSubscriber(modid = HeldModelsMod.ID, value = Dist.CLIENT)
 public final class HeldModelsMod {
   public static final String ID = "held_models";
+  public static final ResourceLocation FLINT_AND_STEEL =
+      ResourceLocation.withDefaultNamespace("flint_and_steel");
+  public static final ModelResourceLocation STEEL =
+      ModelResourceLocation.standalone(
+          ResourceLocation.fromNamespaceAndPath(ID, "item/embers/steel"));
   static final ResourceLocation MODEL_PACK = ResourceLocation.fromNamespaceAndPath(ID, "models");
   private static final ResourceLocation SMOKE_ARROW =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "smoke_arrow");
@@ -103,6 +108,7 @@ public final class HeldModelsMod {
 
   @SubscribeEvent
   public static void registerEquipmentModels(ModelEvent.RegisterAdditional event) {
+    if (isEnabled(FLINT_AND_STEEL) && ModList.get().isLoaded("punchy")) event.register(STEEL);
     for (String path :
         List.of(
             "smoke_arrow", "smoke_bomb", "smoke_disperser", "throwing_knife", "signal_rocket")) {
