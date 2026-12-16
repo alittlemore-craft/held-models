@@ -22,7 +22,6 @@
   "held_models.config.no_items": "No supported items in this category.",
   "held_models.config.no_matches": "No items match your search.",
   "held_models.config.master_off": "Held models are off in the pack settings.",
-  "held_models.config.refined_tools_required": "Enable Refined Tools 3.0 in Resource Packs.",
   "held_models.config.changed_on_disk": "Settings changed on disk. Reopen this screen to edit them.",
   "held_models.config.write_failed": "Could not save your settings. Try again."
 }

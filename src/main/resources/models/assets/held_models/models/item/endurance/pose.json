@@ -1,0 +1,9 @@
+{
+  "display": {
+    "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 2, 0], "scale": [0.8, 0.8, 0.8]},
+    "thirdperson_lefthand": {"rotation": [0, -90, 0], "translation": [0, 2, 0], "scale": [0.8, 0.8, 0.8]},
+    "firstperson_righthand": {"rotation": [0, -59, 17], "translation": [0.2, 5.5, 0], "scale": [0.7, 0.7, 0.7]},
+    "firstperson_lefthand": {"rotation": [0, -59, 17], "translation": [0.2, 5.5, 0], "scale": [0.7, 0.7, 0.7]}
+  },
+  "textures": {"particle": "held_models:item/endurance/iron"}
+}

@@ -1,0 +1,37 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {"layer0": "endurance:item/copper_grappling_hook"}
+  },
+  "textures": {"layer0": "endurance:item/copper_grappling_hook", "particle": "#layer0"},
+  "perspectives": {
+    "firstperson_righthand": {"parent": "held_models:item/endurance/hooks/copper_standard"},
+    "firstperson_lefthand": {"parent": "held_models:item/endurance/hooks/copper_standard"},
+    "thirdperson_righthand": {"parent": "held_models:item/endurance/hooks/copper_standard"},
+    "thirdperson_lefthand": {"parent": "held_models:item/endurance/hooks/copper_standard"}
+  },
+  "overrides": [
+    {
+      "predicate": {"endurance:grip": 0.5},
+      "model": "held_models:item/endurance/assembled/copper_soft"
+    },
+    {
+      "predicate": {"endurance:grip": 1},
+      "model": "held_models:item/endurance/assembled/copper_stabilizing"
+    },
+    {
+      "predicate": {"endurance:deployed": 1},
+      "model": "held_models:item/endurance/deployed/standard"
+    },
+    {
+      "predicate": {"endurance:deployed": 1, "endurance:grip": 0.5},
+      "model": "held_models:item/endurance/deployed/soft"
+    },
+    {
+      "predicate": {"endurance:deployed": 1, "endurance:grip": 1},
+      "model": "held_models:item/endurance/deployed/stabilizing"
+    }
+  ]
+}

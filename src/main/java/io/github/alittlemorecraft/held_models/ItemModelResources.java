@@ -18,15 +18,8 @@ import net.minecraft.server.packs.resources.IoSupplier;
 /** Applies one stable model selection for each full client resource reload. */
 public final class ItemModelResources {
   private static final String BUILT_IN = "mod/" + HeldModelsMod.MODEL_PACK;
-  private static final String REFINED_TOOLS = "file/Refined Tools 3.0.zip";
-  private static final ResourceLocation BRUSH_OVERRIDE =
-      ResourceLocation.withDefaultNamespace("modefite_items_override/brush.json");
-  private static final ResourceLocation REFINED_TOOL =
-      ResourceLocation.withDefaultNamespace("items/iron_pickaxe.json");
-  private static final ResourceLocation REFINED_TOTEM =
-      ResourceLocation.withDefaultNamespace("models/item/held_totem.json");
   private static UnaryOperator<List<PackResources>> clientFilter = UnaryOperator.identity();
-  private static volatile Selection selection = new Selection(false, false, Set.of());
+  private static volatile Selection selection = new Selection(false, Set.of());
 
   private ItemModelResources() {}
 
@@ -42,10 +35,6 @@ public final class ItemModelResources {
     return HeldModelsMod.masterEnabled();
   }
 
-  public static boolean refinedToolsActive() {
-    return selection.refinedTools();
-  }
-
   public static boolean active(ResourceLocation item) {
     return selection.items().contains(item);
   }
@@ -54,48 +43,25 @@ public final class ItemModelResources {
     if (type != PackType.CLIENT_RESOURCES) return packs;
     if (packs.stream().noneMatch(pack -> BUILT_IN.equals(pack.packId()))) return packs;
     HeldModelsMod.refreshCatalogue(packs);
-    boolean refinedTools = packs.stream().anyMatch(ItemModelResources::isRefinedTools);
-    boolean master = refinedTools && requested();
+    boolean master = requested();
     var items =
         master
             ? HeldModelsConfig.supportedItems().keySet().stream()
                 .filter(HeldModelsConfig::isItemEnabled)
                 .collect(Collectors.toUnmodifiableSet())
             : Set.<ResourceLocation>of();
-    selection = new Selection(refinedTools, master, items);
-    var filtered = packs.stream().map(pack -> select(pack, master, items)).toList();
+    selection = new Selection(master, items);
+    var filtered = packs.stream().map(pack -> select(pack, items)).toList();
     return clientFilter.apply(filtered);
   }
 
-  private static boolean isRefinedTools(PackResources pack) {
-    return REFINED_TOOLS.equals(pack.packId())
-        && pack.getResource(PackType.CLIENT_RESOURCES, REFINED_TOOL) != null
-        && pack.getResource(PackType.CLIENT_RESOURCES, REFINED_TOTEM) != null;
-  }
-
-  private static PackResources select(
-      PackResources pack, boolean master, Set<ResourceLocation> items) {
-    if (BUILT_IN.equals(pack.packId())) {
-      return hideResources(
-          pack,
-          resource -> {
-            var item = HeldModelsMod.builtInOwner(resource);
-            return item != null && !items.contains(item);
-          });
-    }
-    // Modefite loads the older pack brush override after items/. Its children still
-    // supply the three Better Archeology brushes.
-    if (master && pack.packId().equals("file/aeroscapes-reimagine-refined-compat"))
-      return hideResources(pack, BRUSH_OVERRIDE::equals);
-    if (!isRefinedTools(pack)) return pack;
+  private static PackResources select(PackResources pack, Set<ResourceLocation> items) {
+    if (!BUILT_IN.equals(pack.packId())) return pack;
     return hideResources(
         pack,
         resource -> {
-          if (!master) return true;
-          // Modefite resolves upstream item definitions before the built-in hand model.
-          var item = VanillaHeldModels.refinedOwner(resource);
-          return item != null
-              && (VanillaHeldModels.replacesRefinedModel(item) || !items.contains(item));
+          var item = HeldModelsMod.builtInOwner(resource);
+          return item != null && !items.contains(item);
         });
   }
 
@@ -105,7 +71,7 @@ public final class ItemModelResources {
     return new FilteredPack(pack, Objects.requireNonNull(filter));
   }
 
-  private record Selection(boolean refinedTools, boolean master, Set<ResourceLocation> items) {}
+  private record Selection(boolean master, Set<ResourceLocation> items) {}
 
   private record FilteredPack(PackResources original, Predicate<ResourceLocation> filter)
       implements PackResources {

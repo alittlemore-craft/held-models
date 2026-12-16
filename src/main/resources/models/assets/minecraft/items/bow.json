@@ -1,0 +1,122 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand",
+          "thirdperson_lefthand",
+          "thirdperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "on_true": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:use_duration",
+              "entries": [
+                {
+                  "threshold": 13,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "held_models:item/relics/flame_1"
+                  }
+                },
+                {
+                  "threshold": 18,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "held_models:item/relics/flame_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "held_models:item/relics/flame_0"
+              }
+            },
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "held_models:item/relics/bow"
+            }
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:use_duration",
+              "entries": [
+                {
+                  "threshold": 13,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "held_models:item/relics/bow_1"
+                  }
+                },
+                {
+                  "threshold": 18,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "held_models:item/relics/bow_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "held_models:item/relics/bow_0"
+              }
+            },
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "held_models:item/relics/bow"
+            }
+          },
+          "predicate": "minecraft:enchantments",
+          "value": [
+            {
+              "enchantments": "minecraft:flame"
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:using_item",
+      "on_true": {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:use_duration",
+        "entries": [
+          {
+            "threshold": 13,
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/bow_pulling_1"
+            }
+          },
+          {
+            "threshold": 18,
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/bow_pulling_2"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/bow_pulling_0"
+        }
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "minecraft:item/bow"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+newmtl forged
+Ka 0 0 0
+Kd 1 0.79 0.56
+map_Kd held_models:item/golden_axe

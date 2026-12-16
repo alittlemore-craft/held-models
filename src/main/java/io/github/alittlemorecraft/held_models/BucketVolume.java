@@ -47,9 +47,12 @@ public final class BucketVolume {
         if (gas) {
           // ItemRenderer centers the mesh next; keep the carrying grip fixed during inversion.
           pose.translate(0, GRIP_HEIGHT, 0);
-          pose.mulPose(Axis.XP.rotationDegrees(-35));
+          float inversion = BucketHeldRendering.inPunchyHand(pose) ? -75 : -35;
+          pose.mulPose(Axis.XP.rotationDegrees(inversion));
           pose.mulPose(Axis.ZP.rotationDegrees(180));
           pose.translate(0, -GRIP_HEIGHT, 0);
+        } else if (fill != null && context.firstPerson()) {
+          pose.mulPose(Axis.XP.rotationDegrees(14));
         }
         return transformed == originalModel ? this : combine(transformed, fill, gas);
       }

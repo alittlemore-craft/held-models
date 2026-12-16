@@ -1,0 +1,357 @@
+{
+  "item": {
+    "SWORD": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 0.9,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 0.9,
+          "offY": 0.02
+        }
+      }
+    },
+    "PICKAXE": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 0.85,
+          "offY": 0.05
+        },
+        "left": {
+          "scale": 0.85,
+          "offY": 0.05
+        }
+      },
+      "armTransforms": {
+        "right": {
+          "scale": 1,
+          "rotX": -3.75,
+          "rotY": 0
+        },
+        "left": {
+          "scale": 1,
+          "rotX": -3.75,
+          "rotY": 0
+        }
+      }
+    },
+    "AXE": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 0.85,
+          "offY": 0.05
+        },
+        "left": {
+          "scale": 0.85,
+          "offY": 0.05
+        }
+      },
+      "armTransforms": {
+        "right": {
+          "scale": 1,
+          "rotX": 3.75,
+          "rotY": 0
+        },
+        "left": {
+          "scale": 1,
+          "rotX": -3.75
+        }
+      }
+    },
+    "HOE": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 0.85,
+          "offY": 0.02,
+          "rotX": 10
+        },
+        "left": {
+          "scale": 0.85,
+          "offY": 0.02,
+          "rotX": 10
+        }
+      },
+      "armTransforms": {
+        "right": {
+          "scale": 1,
+          "rotX": -3.75,
+          "rotY": -11.59
+        },
+        "left": {
+          "scale": 1,
+          "rotX": -3.75,
+          "rotY": 11.59
+        }
+      }
+    },
+    "SHOVEL": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 0.8,
+          "offY": -0.1
+        },
+        "left": {
+          "scale": 0.8,
+          "offY": -0.02
+        }
+      },
+      "armTransforms": {
+        "right": {
+          "scale": 1,
+          "rotX": -3.75,
+          "rotY": -11.59
+        },
+        "left": {
+          "scale": 1,
+          "rotX": -3.75,
+          "rotY": 11.59
+        }
+      }
+    },
+    "MACE": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 0.78,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 0.78,
+          "offY": 0.02
+        }
+      }
+    },
+    "FISHING_ROD": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 0.9,
+          "offX": 0.03,
+          "offY": 0.106,
+          "offZ": 0.129,
+          "rotX": -39.89
+        },
+        "left": {
+          "scale": 0.9,
+          "offY": 0.1742,
+          "offZ": 0.1402,
+          "rotX": -35.8
+        }
+      },
+      "bone_physics": [
+        {
+          "line/hook": [
+            {
+              "name": "FORWARD_PENDULUM",
+              "limitDegUp": 90,
+              "limitDegDown": 5,
+              "force": 0.5,
+              "speed": 2,
+              "cameraSens": 0.25,
+              "gravity": 55,
+              "handSpace": false
+            }
+          ]
+        }
+      ]
+    },
+    "ARROW": {
+      "disable_sprint_lateral_tilt": true,
+      "transforms": {
+        "right": {
+          "scale": 1,
+          "offY": 0,
+          "offX": 0,
+          "offZ": 0,
+          "rotX": 0,
+          "rotY": 0,
+          "rotZ": 0,
+          "pivotX": 0,
+          "pivotY": 0,
+          "pivotZ": 0
+        },
+        "left": {
+          "scale": 1,
+          "offY": 0,
+          "offX": 0,
+          "offZ": 0,
+          "rotX": 0,
+          "rotY": 0,
+          "rotZ": 0,
+          "pivotX": 0,
+          "pivotY": 0,
+          "pivotZ": 0
+        }
+      }
+    },
+    "BOW": {
+      "disable_sprint_lateral_tilt": true,
+      "transforms": {
+        "right": {
+          "scale": 0.82,
+          "offX": 0.02
+        },
+        "left": {
+          "scale": 0.82,
+          "offX": -0.02
+        }
+      }
+    }
+  },
+  "itemSpecific": {
+    "minecraft:name_tag": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 1,
+          "offX": -0.05,
+          "offY": -0.02,
+          "offZ": 0.05,
+          "rotX": -90,
+          "rotY": 90
+        },
+        "left": {
+          "scale": 1,
+          "offX": 0.05,
+          "offY": 0.02,
+          "offZ": 0.05,
+          "rotX": -90,
+          "rotY": -90
+        }
+      },
+      "armTransforms": {
+        "right": {
+          "scale": 1,
+          "offY": -0.16,
+          "offZ": -0.13,
+          "rotX": -13,
+          "rotY": -100,
+          "rotZ": 1
+        },
+        "left": {
+          "scale": 1,
+          "offY": -0.16,
+          "offZ": -0.13,
+          "rotX": -13,
+          "rotY": 100,
+          "rotZ": 1
+        }
+      },
+      "physics": [
+        {
+          "name": "FULL_PENDULUM",
+          "limitDegUp": 55,
+          "limitDegDown": 20,
+          "force": 0.1,
+          "speed": 1,
+          "cameraSens": 0.2,
+          "gravity": 25,
+          "handSpace": false
+        }
+      ]
+    },
+    "minecraft:flint": {
+      "transforms": {
+        "right": {
+          "scale": 1,
+          "offX": 0.114,
+          "offZ": -0.05,
+          "pivotX": -0.14,
+          "pivotZ": 0.01
+        },
+        "left": {
+          "scale": 1
+        }
+      }
+    },
+    "minecraft:flint_and_steel": {
+      "transforms": {
+        "right": {
+          "scale": 1.492,
+          "offX": -0.015,
+          "offY": -0.125,
+          "offZ": 0.265,
+          "rotX": 0.682,
+          "rotY": -110.455
+        },
+        "left": {
+          "scale": 1.4292,
+          "offX": 0.0417,
+          "offY": -0.1402,
+          "offZ": 0.2311,
+          "rotY": 63.0682
+        }
+      }
+    },
+    "minecraft:shears": {
+      "transforms": {
+        "right": {
+          "scale": 1,
+          "offY": 0.05
+        },
+        "left": {
+          "scale": 1,
+          "offY": 0.05
+        }
+      }
+    },
+    "minecraft:brush": {
+      "transforms": {
+        "right": {
+          "scale": 1,
+          "offX": -0.7,
+          "offY": 0.2,
+          "offZ": 0.6
+        },
+        "left": {
+          "scale": 1,
+          "offX": 0.7,
+          "offY": 0.2,
+          "offZ": 0.6
+        }
+      }
+    },
+    "minecraft:trident": {
+      "transforms": {
+        "right": {
+          "scale": 0.79,
+          "rotY": 5
+        },
+        "left": {
+          "scale": 0.79,
+          "rotY": -5
+        }
+      }
+    },
+    "minecraft:totem_of_undying": {
+      "disable_sprint_lateral_tilt": true,
+      "keep_arm_tuning": true,
+      "transforms": {
+        "right": {
+          "scale": 1,
+          "offY": -0.04,
+          "rotX": -20
+        },
+        "left": {
+          "scale": 1,
+          "offY": -0.04,
+          "rotX": -20
+        }
+      }
+    }
+  }
+}

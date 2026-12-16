@@ -9,7 +9,9 @@ import java.util.Objects;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackResources;
@@ -36,7 +38,7 @@ public final class HeldModelsMod {
       ModelResourceLocation.standalone(
           ResourceLocation.fromNamespaceAndPath(ID, "item/embers/steel"));
   static final ResourceLocation MODEL_PACK = ResourceLocation.fromNamespaceAndPath(ID, "models");
-  private static final ResourceLocation SMOKE_ARROW =
+  static final ResourceLocation SMOKE_ARROW =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "smoke_arrow");
   private static final ResourceLocation SMOKE_BOMB =
       ResourceLocation.fromNamespaceAndPath("smoke_screens", "smoke_bomb");
@@ -52,8 +54,10 @@ public final class HeldModelsMod {
           Category.WEAPONS_AND_AMMUNITION,
           ResourceLocation.fromNamespaceAndPath("smoke_screens", "smoke_disperser"),
           Category.WEAPONS_AND_AMMUNITION);
-  private static final Map<ResourceLocation, ResourceLocation> EVASION_MODELS =
-      EVASION_EQUIPMENT.keySet().stream()
+  static final Map<ResourceLocation, HookModel> ENDURANCE_HOOKS = enduranceHooks();
+  private static final Map<ResourceLocation, Category> ENDURANCE_EQUIPMENT = enduranceEquipment();
+  private static final Map<ResourceLocation, ResourceLocation> EQUIPMENT_MODELS =
+      Stream.concat(EVASION_EQUIPMENT.keySet().stream(), ENDURANCE_EQUIPMENT.keySet().stream())
           .collect(
               Collectors.toUnmodifiableMap(
                   item -> item.withPath("models/item/" + item.getPath() + ".json"),
@@ -94,14 +98,57 @@ public final class HeldModelsMod {
       supported.put(SMOKE_BOMB, Category.WEAPONS_AND_AMMUNITION);
       supported.putAll(EVASION_EQUIPMENT);
     }
+    if (mods != null && mods.isLoaded("endurance")) {
+      ENDURANCE_EQUIPMENT.forEach(
+          (id, category) -> {
+            if (BuiltInRegistries.ITEM.containsKey(id)) supported.put(id, category);
+          });
+    }
     packItems.apply(packs).forEach(supported::putIfAbsent);
     HeldModelsConfig.setSupportedItems(supported);
+  }
+
+  record HookModel(ResourceLocation item, ModelResourceLocation head) {}
+
+  // Endurance identifies a cast by its head. The assembled hook owns the whole cast.
+  private static Map<ResourceLocation, HookModel> enduranceHooks() {
+    var hooks = new LinkedHashMap<ResourceLocation, HookModel>();
+    for (var material : List.of("copper", "iron", "gold", "diamond", "netherite")) {
+      var head = ResourceLocation.fromNamespaceAndPath("endurance", material + "_hook_head");
+      var item = head.withPath(material + "_grappling_hook");
+      var model =
+          ResourceLocation.fromNamespaceAndPath(ID, "item/endurance/heads/" + head.getPath());
+      hooks.put(head, new HookModel(item, ModelResourceLocation.standalone(model)));
+    }
+    return Map.copyOf(hooks);
+  }
+
+  private static Map<ResourceLocation, Category> enduranceEquipment() {
+    var items = new LinkedHashMap<ResourceLocation, Category>();
+    ENDURANCE_HOOKS.forEach(
+        (head, hook) -> {
+          items.put(hook.item(), Category.TOOLS);
+          items.put(head, Category.TOOLS);
+        });
+    for (var handle :
+        List.of(
+            "grappling_hook_handle",
+            "soft_grappling_hook_handle",
+            "stabilizing_grappling_hook_handle")) {
+      items.put(ResourceLocation.fromNamespaceAndPath("endurance", handle), Category.TOOLS);
+    }
+    for (var glider : List.of("basic_glider", "woven_glider", "reinforced_glider")) {
+      items.put(
+          ResourceLocation.fromNamespaceAndPath("endurance", glider),
+          Category.INSTRUMENTS_AND_OTHER_ITEMS);
+    }
+    return Map.copyOf(items);
   }
 
   static @Nullable ResourceLocation builtInOwner(ResourceLocation resource) {
     if (SMOKE_ARROW_MODEL.equals(resource)) return SMOKE_ARROW;
     if (SMOKE_BOMB_MODEL.equals(resource)) return SMOKE_BOMB;
-    var item = EVASION_MODELS.get(resource);
+    var item = EQUIPMENT_MODELS.get(resource);
     if (item != null) return item;
     return VanillaHeldModels.builtInOwner(resource);
   }
@@ -109,6 +156,9 @@ public final class HeldModelsMod {
   @SubscribeEvent
   public static void registerEquipmentModels(ModelEvent.RegisterAdditional event) {
     if (isEnabled(FLINT_AND_STEEL) && ModList.get().isLoaded("punchy")) event.register(STEEL);
+    for (var hook : ENDURANCE_HOOKS.values()) {
+      if (isEnabled(hook.item())) event.register(hook.head());
+    }
     for (String path :
         List.of(
             "smoke_arrow", "smoke_bomb", "smoke_disperser", "throwing_knife", "signal_rocket")) {

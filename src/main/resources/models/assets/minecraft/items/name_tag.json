@@ -1,29 +1,27 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:has_component",
-    "component": "minecraft:custom_name",
-    "ignore_default": true,
-    "on_true": {
-      "type": "minecraft:select",
-      "property": "minecraft:component",
-      "component": "minecraft:custom_name",
-      "cases": [
-        {
-          "when": [
-            "Dinnerbone",
-            "Grumm"
-          ],
-          "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand",
+          "thirdperson_lefthand",
+          "thirdperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "on_true": {
             "type": "minecraft:select",
-            "property": "minecraft:display_context",
+            "property": "minecraft:component",
+            "component": "minecraft:custom_name",
             "cases": [
               {
                 "when": [
-                  "firstperson_lefthand",
-                  "firstperson_righthand",
-                  "thirdperson_lefthand",
-                  "thirdperson_righthand"
+                  "Dinnerbone",
+                  "Grumm"
                 ],
                 "model": {
                   "type": "minecraft:model",
@@ -33,55 +31,21 @@
             ],
             "fallback": {
               "type": "minecraft:model",
-              "model": "minecraft:item/dinnerbone_tag"
-            }
-          }
-        }
-      ],
-      "fallback": {
-        "type": "minecraft:select",
-        "property": "minecraft:display_context",
-        "cases": [
-          {
-            "when": [
-              "firstperson_lefthand",
-              "firstperson_righthand",
-              "thirdperson_lefthand",
-              "thirdperson_righthand"
-            ],
-            "model": {
-              "type": "minecraft:model",
               "model": "held_models:item/utility/named_tag"
             }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:model",
-          "model": "minecraft:item/text_tag"
-        }
-      }
-    },
-    "on_false": {
-      "type": "minecraft:select",
-      "property": "minecraft:display_context",
-      "cases": [
-        {
-          "when": [
-            "firstperson_lefthand",
-            "firstperson_righthand",
-            "thirdperson_lefthand",
-            "thirdperson_righthand"
-          ],
-          "model": {
+          },
+          "on_false": {
             "type": "minecraft:model",
             "model": "held_models:item/utility/name_tag"
-          }
+          },
+          "component": "minecraft:custom_name",
+          "ignore_default": true
         }
-      ],
-      "fallback": {
-        "type": "minecraft:model",
-        "model": "minecraft:item/empty_tag"
       }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/name_tag"
     }
   }
 }

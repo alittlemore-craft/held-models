@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/relics/trident.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/relics"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        4,
+        -27,
+        0
+      ],
+      "translation": [
+        0.0,
+        -1.15506,
+        -0.94092
+      ],
+      "scale": [
+        0.605,
+        0.605,
+        0.605
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        4,
+        -27,
+        0
+      ],
+      "translation": [
+        0.0,
+        -1.15506,
+        -0.94092
+      ],
+      "scale": [
+        0.605,
+        0.605,
+        0.605
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        51,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.608,
+        1.4
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        51,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.608,
+        1.4
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ]
+    }
+  }
+}

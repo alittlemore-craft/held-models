@@ -1,0 +1,15 @@
+{
+  "itemSpecific": {
+    "minecraft:bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:water_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:lava_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:milk_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:powder_snow_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:cod_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:axolotl_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:pufferfish_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:salmon_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:tadpole_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}},
+    "minecraft:tropical_fish_bucket": {"armTransforms": {"right": {"scale": 1, "offY": -0.52}, "left": {"scale": 1, "offY": -0.52}}}
+  }
+}

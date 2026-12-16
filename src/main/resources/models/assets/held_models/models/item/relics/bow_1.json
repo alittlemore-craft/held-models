@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/relics/bow_1.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/relics"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        18,
+        -78,
+        180
+      ],
+      "translation": [
+        -0.85,
+        2.0,
+        -2.0
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        18,
+        -78,
+        0
+      ],
+      "translation": [
+        -0.85,
+        2.0,
+        -2.0
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        180
+      ],
+      "translation": [
+        0.0,
+        1.25,
+        1.4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        0.0,
+        1.25,
+        1.4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

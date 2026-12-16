@@ -1,0 +1,50 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand",
+          "thirdperson_lefthand",
+          "thirdperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "held_models:item/relics/wind"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:component",
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "held_models:item/relics/mace_enchanted"
+            },
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "held_models:item/relics/mace"
+            },
+            "predicate": "minecraft:enchantments",
+            "value": [
+              {}
+            ]
+          },
+          "predicate": "minecraft:enchantments",
+          "value": [
+            {
+              "enchantments": "minecraft:wind_burst"
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/mace"
+    }
+  }
+}

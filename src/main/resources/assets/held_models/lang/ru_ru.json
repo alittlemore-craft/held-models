@@ -22,7 +22,6 @@
   "held_models.config.no_items": "В этой категории нет поддерживаемых предметов.",
   "held_models.config.no_matches": "По запросу ничего не найдено.",
   "held_models.config.master_off": "Модели в руках выключены в настройках сборки.",
-  "held_models.config.refined_tools_required": "Включите Refined Tools 3.0 в настройках наборов ресурсов.",
   "held_models.config.changed_on_disk": "Файл настроек изменился. Откройте экран заново.",
   "held_models.config.write_failed": "Не удалось сохранить настройки. Попробуйте ещё раз."
 }

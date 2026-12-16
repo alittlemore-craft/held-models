@@ -1,6 +1,7 @@
 package io.github.alittlemorecraft.held_models;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -45,11 +46,35 @@ public final class BucketHeldRendering {
           ResourceLocation.withDefaultNamespace("item/equipment/held/bucket"));
 
   private static Adapter adapter = new Adapter() {};
+  @Nullable private static PoseStack punchyHand;
 
   private BucketHeldRendering() {}
 
   public static void register(Adapter provider) {
     adapter = Objects.requireNonNull(provider);
+  }
+
+  public static boolean inPunchyHand(PoseStack pose) {
+    return pose == punchyHand;
+  }
+
+  public static void renderInPunchyHand(
+      PoseStack pose, ItemStack stack, boolean leftHand, Runnable render) {
+    var previous = punchyHand;
+    pose.pushPose();
+    punchyHand = pose;
+    try {
+      // Rotate about the bail in Punchy's hand space. A perched fish needs a side view.
+      boolean sideView = BucketCreatures.needsSideView(stack);
+      pose.translate(0, -2F / 16, 1F / 16);
+      pose.mulPose(Axis.XP.rotationDegrees(sideView ? -75 : -55));
+      if (sideView) pose.mulPose(Axis.YP.rotationDegrees(leftHand ? 35 : -35));
+      pose.translate(0, 2F / 16, -1F / 16);
+      render.run();
+    } finally {
+      punchyHand = previous;
+      pose.popPose();
+    }
   }
 
   static float surface(ItemStack stack) {
@@ -58,7 +83,19 @@ public final class BucketHeldRendering {
 
   public static BakedModel select(
       BakedModel nativeModel, ItemStack stack, ItemDisplayContext context) {
+    return select(nativeModel, stack, context, null);
+  }
+
+  public static BakedModel select(
+      BakedModel nativeModel,
+      ItemStack stack,
+      ItemDisplayContext context,
+      @Nullable PoseStack pose) {
     if (!contextHeld(context) || !usesHeldModel(stack)) return nativeModel;
+    if (pose != null && context.firstPerson()) {
+      float side = context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? -1F : 1F;
+      pose.translate(side * 2 / 16, 10F / 16, -7.5F / 16);
+    }
     return select(nativeModel, true, authored(stack), context, () -> held(stack, nativeModel));
   }
 

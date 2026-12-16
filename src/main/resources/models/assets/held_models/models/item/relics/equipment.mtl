@@ -1,0 +1,15 @@
+newmtl relics
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/relics
+
+newmtl potion
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/relics
+neoforge_TintIndex 0
+
+newmtl flame
+Ka 1 1 1
+Kd 1 1 1
+map_Kd minecraft:block/fire_0

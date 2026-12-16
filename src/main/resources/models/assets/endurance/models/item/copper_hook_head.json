@@ -1,0 +1,35 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {"layer0": "endurance:item/copper_hook_head"}
+  },
+  "textures": {"layer0": "endurance:item/copper_hook_head", "particle": "#layer0"},
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/endurance/heads/copper_hook_head",
+      "display": {
+        "firstperson_righthand": {"rotation": [0, -59, 17], "translation": [0.2, 3.35, 0], "scale": [0.7, 0.7, 0.7]}
+      }
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/endurance/heads/copper_hook_head",
+      "display": {
+        "firstperson_lefthand": {"rotation": [0, -59, 17], "translation": [0.2, 3.35, 0], "scale": [0.7, 0.7, 0.7]}
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/endurance/heads/copper_hook_head",
+      "display": {
+        "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]}
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/endurance/heads/copper_hook_head",
+      "display": {
+        "thirdperson_lefthand": {"rotation": [0, -90, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]}
+      }
+    }
+  }
+}

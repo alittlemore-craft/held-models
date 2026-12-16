@@ -1,0 +1,8 @@
+{
+  "parent": "held_models:item/endurance/pose",
+  "loader": "neoforge:composite",
+  "children": {
+    "fittings": {"parent": "held_models:item/endurance/fittings"},
+    "grip": {"parent": "held_models:item/endurance/standard"}
+  }
+}

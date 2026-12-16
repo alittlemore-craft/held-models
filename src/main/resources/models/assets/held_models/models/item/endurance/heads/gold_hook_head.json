@@ -1,0 +1,4 @@
+{
+  "parent": "held_models:item/endurance/heads/hook_head",
+  "textures": {"metal": "held_models:item/endurance/gold"}
+}

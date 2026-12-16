@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {"layer0": "endurance:item/gold_grappling_hook"}
+  },
+  "textures": {"layer0": "endurance:item/gold_grappling_hook", "particle": "#layer0"},
+  "perspectives": {
+    "firstperson_righthand": {"parent": "held_models:item/endurance/hooks/gold_stabilizing"},
+    "firstperson_lefthand": {"parent": "held_models:item/endurance/hooks/gold_stabilizing"},
+    "thirdperson_righthand": {"parent": "held_models:item/endurance/hooks/gold_stabilizing"},
+    "thirdperson_lefthand": {"parent": "held_models:item/endurance/hooks/gold_stabilizing"}
+  }
+}

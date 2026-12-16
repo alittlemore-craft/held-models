@@ -34,8 +34,15 @@ public abstract class BucketHeldModelMixin {
       boolean leftHand,
       Operation<BakedModel> original,
       @Local(argsOnly = true) ItemStack stack) {
+    // A companion can switch the slot after Punchy has already posed the arm.
+    if (BucketHeldRendering.inPunchyHand(pose) && context.firstPerson()) {
+      context =
+          leftHand
+              ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND
+              : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+    }
     return original.call(
-        pose, BucketHeldRendering.select(model, stack, context), context, leftHand);
+        pose, BucketHeldRendering.select(model, stack, context, pose), context, leftHand);
   }
 
   @Inject(

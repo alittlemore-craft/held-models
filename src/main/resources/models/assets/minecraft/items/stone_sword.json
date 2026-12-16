@@ -13,16 +13,29 @@
         "model": {
           "type": "minecraft:condition",
           "property": "minecraft:component",
-          "predicate": "minecraft:enchantments",
-          "value": [{ "enchantments": "minecraft:fire_aspect" }],
           "on_true": {
-            "type": "minecraft:model",
-            "model": "minecraft:item/enchants/stone_fire_aspect"
+            "type": "minecraft:composite",
+            "models": [
+              {
+                "type": "minecraft:model",
+                "model": "held_models:item/stone_sword"
+              },
+              {
+                "type": "minecraft:model",
+                "model": "held_models:item/relics/stone_blaze"
+              }
+            ]
           },
           "on_false": {
             "type": "minecraft:model",
             "model": "held_models:item/stone_sword"
-          }
+          },
+          "predicate": "minecraft:enchantments",
+          "value": [
+            {
+              "enchantments": "minecraft:fire_aspect"
+            }
+          ]
         }
       }
     ],

@@ -88,9 +88,14 @@ public final class BucketCreatures {
     try {
       var entityType = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
       pose.translate(.5F, placement.y() + hop, .5F + depth(entityType));
-      pose.mulPose(
-          Axis.YP.rotationDegrees(
-              facing(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()), leftHand)));
+      // In the off hand the default head would face into Punchy's fist.
+      float yaw =
+          leftHand
+                  && BucketHeldRendering.inPunchyHand(pose)
+                  && adapter.pose(entityType) == CreaturePose.DEFAULT
+              ? 180
+              : facing(entityType, leftHand);
+      pose.mulPose(Axis.YP.rotationDegrees(yaw));
       pose.translate(placement.x() - .5F, 0, placement.z() - .5F);
       pose.scale(placement.scale(), placement.scale(), placement.scale());
       pose.mulPose(Axis.ZP.rotationDegrees(placement.tilt()));
@@ -249,6 +254,13 @@ public final class BucketCreatures {
     } finally {
       if (preset.referenceTick() >= 0) entity.tickCount = originalAge;
     }
+  }
+
+  static boolean needsSideView(ItemStack stack) {
+    var type = entityType(stack);
+    if (type == null) return false;
+    var preset = adapter.pose(BuiltInRegistries.ENTITY_TYPE.getKey(type));
+    return preset.perched() && preset.roll() != 0;
   }
 
   static float facing(ResourceLocation type, boolean leftHand) {

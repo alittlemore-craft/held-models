@@ -1,4 +1,6 @@
 The bundled vanilla overrides and renderer adapters come from Aeroscapes
 Reimagine. Models resolve native Minecraft artwork by resource ID.
+The Endurance hook models and metal textures adapt the project's own
+equipment artwork. The chain renderer comes from A Little More: Endurance.
 Refined Tools and optional provider archives are not redistributed.
 See META-INF/LICENSE for the GPL-3.0-or-later license text.

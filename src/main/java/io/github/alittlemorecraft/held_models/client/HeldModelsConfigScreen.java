@@ -5,7 +5,6 @@ import io.github.alittlemorecraft.held_models.HeldModelsConfig;
 import io.github.alittlemorecraft.held_models.HeldModelsConfig.Category;
 import io.github.alittlemorecraft.held_models.HeldModelsConfig.Choice;
 import io.github.alittlemorecraft.held_models.HeldModelsConfig.Preferences;
-import io.github.alittlemorecraft.held_models.ItemModelResources;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -141,11 +140,9 @@ public final class HeldModelsConfigScreen extends Screen {
   public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
     super.render(graphics, mouseX, mouseY, delta);
     graphics.drawCenteredString(font, title, width / 2, 13, TEXT);
-    boolean masterOff = !ItemModelResources.refinedToolsActive() || !masterEnabled.getAsBoolean();
+    boolean masterOff = !masterEnabled.getAsBoolean();
     if (masterOff) {
-      String message =
-          ItemModelResources.refinedToolsActive() ? "master_off" : "refined_tools_required";
-      graphics.drawCenteredString(font, text(message), width / 2, 27, SECONDARY);
+      graphics.drawCenteredString(font, text("master_off"), width / 2, 27, SECONDARY);
     }
 
     if (saveError != null) {
@@ -221,8 +218,7 @@ public final class HeldModelsConfigScreen extends Screen {
   private void save() {
     switch (HeldModelsConfig.save(original, draft)) {
       case CHANGED_MODELS -> {
-        if (ItemModelResources.refinedToolsActive() && masterEnabled.getAsBoolean())
-          client().reloadResourcePacks();
+        if (masterEnabled.getAsBoolean()) client().reloadResourcePacks();
       }
       case CHANGED_ON_DISK -> {
         showSaveError(text("changed_on_disk"));

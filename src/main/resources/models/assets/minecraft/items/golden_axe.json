@@ -22,7 +22,7 @@
               ],
               "model": {
                 "type": "minecraft:model",
-                "model": "minecraft:item/tools/machado/golden_axe_piglin"
+                "model": "held_models:item/relics/piglin_axe"
               }
             }
           ],

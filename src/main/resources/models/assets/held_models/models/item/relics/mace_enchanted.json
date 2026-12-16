@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/relics/mace_enchanted.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/relics"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        10,
+        21,
+        0
+      ],
+      "translation": [
+        -1.44,
+        3.54911,
+        -0.31828
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        21,
+        0
+      ],
+      "translation": [
+        -1.44,
+        3.54911,
+        -0.31828
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        21,
+        0
+      ],
+      "translation": [
+        0.0,
+        6.1,
+        1.4
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        21,
+        0
+      ],
+      "translation": [
+        0.0,
+        6.1,
+        1.4
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ]
+    }
+  }
+}

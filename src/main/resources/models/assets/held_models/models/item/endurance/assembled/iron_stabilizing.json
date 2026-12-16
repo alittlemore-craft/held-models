@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {"layer0": "endurance:item/iron_grappling_hook"}
+  },
+  "textures": {"layer0": "endurance:item/iron_grappling_hook", "particle": "#layer0"},
+  "perspectives": {
+    "firstperson_righthand": {"parent": "held_models:item/endurance/hooks/iron_stabilizing"},
+    "firstperson_lefthand": {"parent": "held_models:item/endurance/hooks/iron_stabilizing"},
+    "thirdperson_righthand": {"parent": "held_models:item/endurance/hooks/iron_stabilizing"},
+    "thirdperson_lefthand": {"parent": "held_models:item/endurance/hooks/iron_stabilizing"}
+  }
+}

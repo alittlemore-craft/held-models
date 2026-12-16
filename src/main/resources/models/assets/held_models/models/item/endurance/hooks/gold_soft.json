@@ -1,0 +1,9 @@
+{
+  "parent": "held_models:item/endurance/pose",
+  "loader": "neoforge:composite",
+  "children": {
+    "fittings": {"parent": "held_models:item/endurance/fittings"},
+    "grip": {"parent": "held_models:item/endurance/soft"},
+    "head": {"parent": "held_models:item/endurance/heads/gold_hook_head"}
+  }
+}

@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.alittlemorecraft.held_models.BucketHeldRendering;
 import io.github.alittlemorecraft.held_models.HeldModelsMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemInHandRenderer;
@@ -29,6 +30,10 @@ public abstract class PunchyHandMixin {
   @Unique
   private static final ResourceLocation HELD_MODELS_TAG =
       ResourceLocation.withDefaultNamespace("name_tag");
+
+  @Unique
+  private static final ResourceLocation HELD_MODELS_TRIDENT =
+      ResourceLocation.withDefaultNamespace("trident");
 
   // Place the suspension point near the inside of the fist, clear of the writing.
   @Unique
@@ -72,6 +77,14 @@ public abstract class PunchyHandMixin {
       MultiBufferSource buffers,
       int light,
       Operation<Void> original) {
+    if (BucketHeldRendering.usesHeldModel(stack)) {
+      BucketHeldRendering.renderInPunchyHand(
+          pose,
+          stack,
+          left,
+          () -> original.call(renderer, entity, stack, context, left, pose, buffers, light));
+      return;
+    }
     // Punchy raises its own flint in the other hand. Keep the steel alone even at rest.
     if (stack.is(Items.FLINT_AND_STEEL)
         && left == (entity.getMainArm() == HumanoidArm.LEFT)
@@ -87,10 +100,26 @@ public abstract class PunchyHandMixin {
       }
     }
 
+    if (stack.is(Items.TRIDENT) && HeldModelsMod.isEnabled(HELD_MODELS_TRIDENT)) {
+      // Punchy uses the third-person transform but already turns the arm for a throw.
+      boolean throwing = entity.isUsingItem() && entity.getUseItem() == stack;
+      pose.pushPose();
+      try {
+        pose.translate(0, 1.25F / 16, 1.4F / 16);
+        pose.mulPose(Axis.YP.rotationDegrees((left ? -1 : 1) * (throwing ? 51 : -59)));
+        if (throwing) pose.mulPose(Axis.ZP.rotationDegrees(180));
+        pose.translate(0, -1.25F / 16, -1.4F / 16);
+        original.call(renderer, entity, stack, context, left, pose, buffers, light);
+      } finally {
+        pose.popPose();
+      }
+      return;
+    }
+
     if (stack.is(Items.NAME_TAG) && HeldModelsMod.isEnabled(HELD_MODELS_TAG)) {
       pose.pushPose();
       try {
-        // Refined Tools 3.0 quack.json offsets differ by hand. Align the upper end of
+        // The pendulum offsets differ by hand. Align the upper end of
         // the third-person model with Punchy's pendulum pivot after its item translation.
         pose.translate(
             (left ? -0.05F : 0.05F) + held_models$gripX(left),

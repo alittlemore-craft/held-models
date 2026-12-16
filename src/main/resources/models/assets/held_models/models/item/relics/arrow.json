@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/relics/arrow.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "textures": {
+    "particle": "held_models:item/relics"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        10,
+        -32,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.54952,
+        -0.9031
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        -32,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.54952,
+        -0.9031
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -15,
+        0
+      ],
+      "translation": [
+        0.0,
+        1.85,
+        1.4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -15,
+        0
+      ],
+      "translation": [
+        0.0,
+        1.85,
+        1.4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

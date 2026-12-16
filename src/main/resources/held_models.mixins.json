@@ -8,10 +8,13 @@
   "client": [
     "ItemModelResourcesMixin",
     "ModefiteCustomNameMixin",
+    "ModefiteProjectileMixin",
+    "AeroscapesHandMixin",
     "PunchyHandMixin",
     "RodHandMixin",
     "RodLineMixin",
     "TideLineMixin",
+    "EnduranceHookMixin",
     "BucketHeldModelMixin",
     "MobBucketTypeAccess",
     "BucketPreviewEntityAccess"

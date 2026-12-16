@@ -13,16 +13,29 @@
         "model": {
           "type": "minecraft:condition",
           "property": "minecraft:component",
-          "predicate": "minecraft:enchantments",
-          "value": [{ "enchantments": "minecraft:fire_aspect" }],
           "on_true": {
-            "type": "minecraft:model",
-            "model": "minecraft:item/enchants/iron_fire_aspect"
+            "type": "minecraft:composite",
+            "models": [
+              {
+                "type": "minecraft:model",
+                "model": "held_models:item/iron_sword"
+              },
+              {
+                "type": "minecraft:model",
+                "model": "held_models:item/relics/iron_blaze"
+              }
+            ]
           },
           "on_false": {
             "type": "minecraft:model",
             "model": "held_models:item/iron_sword"
-          }
+          },
+          "predicate": "minecraft:enchantments",
+          "value": [
+            {
+              "enchantments": "minecraft:fire_aspect"
+            }
+          ]
         }
       }
     ],
