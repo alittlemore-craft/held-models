@@ -1,47 +1,37 @@
 # A Little More: Held Models
 
-Choose which items appear in 3D in your hands. Items keep their usual appearance in the inventory.
+Held Models displays selected items in 3D in either hand and keeps their inventory icons.
 
-![A compass shown as an inventory icon, a 3D model, and in both hands.](docs/media/held-compass.png)
+![A compass shown as an inventory icon, a 3D model, and in both hands.](media/held-compass.png)
 
 ## Features
 
-- **Model settings.** Enable held models by category or by item.
-- **Tools and equipment.** Hold tools, swords, bows, crossbows, arrows, tridents,
+- ⚙️ **Model settings.** Enable held models by category or by item.
+- ⚔️ **Tools and equipment.** Hold tools, swords, bows, crossbows, arrows, tridents,
   maces and totems in 3D. Tipped arrows show their potion color. Loaded
   crossbows show their arrows or fireworks.
-- **Dials and accessories.** Clocks, compasses, goat horns and leads have volume
+- 🧭 **Dials and accessories.** Clocks, compasses, goat horns and leads have volume
   in hand. Clock faces and compass needles keep moving.
-- **Visible bucket contents.** See the liquid or supported creature you carry.
-- **Endurance 0.2.0.** In **Tools**, each hook's setting controls its fitted
-  grip, thrown head and chain together. Turn it off to see them in 2D.
-  Loose heads and handles have separate settings. Choose folded gliders under
-  **Instruments and other items**. Open canopies always appear in 3D.
-- **Evasion.** The smoke arrow, bomb, Slipstep Phial,
-  Throwing Knife, Smoke Cartridge and Smoke Signal Rocket have optional hand
-  models. Find each item by name under **Items** in the settings.
+- 🪣 **Visible bucket contents.** See the liquid or supported creature you carry.
 
 ## Play
 
-**Minecraft 1.21.1 · NeoForge 21.1.248 · Java 21.** Install on the client with
-Modefite 1.0.1+1.21.1 and Puzzle 2.3.0. Starting with 0.1.0.alpha.6, disable Refined Tools
-if you used it with a previous version. Open **Mods → Held Models → Configure**
-from the title screen to set all items in a category or override one item.
-Select **Use category** to clear an individual override. Select **Done** to save.
-In Aeroscapes Reimagine, the pack’s **3D held-item models** switch controls the
-feature for all items.
+**Minecraft 1.21.1 · NeoForge 21.1.248 · Java 21.** Install only on the client with
+Modefite 1.0.1+1.21.1 and Puzzle 2.3.0. Disable Refined Tools.
+Open **Mods → Held Models → Configure** to set categories or individual
+items. **Use category** clears an override. **Done** saves the changes.
 
-[Player guide](https://alittlemore-craft.github.io/docs/en/mods/held-models/) · [Руководство](https://alittlemore-craft.github.io/docs/ru/mods/held-models/) · [Models and integration](https://alittlemore-craft.github.io/docs/en/mods/held-models/integrations/)
+[Player guide](https://alittlemore-craft.github.io/docs/en/mods/held-models/) · [Руководство](https://alittlemore-craft.github.io/docs/ru/mods/held-models/) · [Integrations](https://alittlemore-craft.github.io/docs/en/mods/held-models/integrations/) · [Changelog](CHANGELOG.md)
 
-[Changelog](CHANGELOG.md)
+## Integrations
 
-## Publishing
-
-For the Modrinth version, set the environment to client only and use
-[`dependencies.json`](publishing/modrinth/dependencies.json) as the
-version's required dependencies. Use exact version IDs so the launcher
-can install both loader mods. Verify from a clean
-client profile after publishing.
+| Mod | Install on | What it adds | How to use it |
+| --- | --- | --- | --- |
+| [Endurance](https://github.com/alittlemore-craft/endurance#play) | Both | 3D hooks, grips, heads, chains and folded gliders | Set hooks and loose parts in **Tools**. Each hook controls its entire assembly. Folded gliders are under **Instruments and other items**. Open gliders always use their flight model. |
+| [Evasion](https://github.com/alittlemore-craft/evasion#play) | Both | 3D smoke equipment, throwing knives and Slipstep Phials | Set arrows, bombs, dispersers, knives, cartridges and rockets in **Weapons and ammunition**. Set the phial in **Instruments and other items**. |
+| Tide | Both | The fishing line attaches to the rod tip | Enable the 3D vanilla fishing rod and cast. |
+| Punchy | Client | Hand animations for 3D items | Use a name tag or flint and steel. |
+| Aeroscapes Reimagine | Modpack | Extra models for Create, Supplementaries and other mods | Toggle **3D held-item models** to change all categories at once. |
 
 ## Credits
 

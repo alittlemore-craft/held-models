@@ -2,6 +2,10 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## 0.1.0.alpha.7
+
+- The Mods screen now shows the Held Models icon.
+
 ## 0.1.0.alpha.6
 
 - Added 3D models for Endurance 0.2.0 hooks, chains, loose parts and folded gliders. Each hook’s setting covers its fitted handle, head and chain. Loose parts and folded gliders have separate settings.
