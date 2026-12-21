@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "evasion:item/blink_phial_ii"
+    }
+  },
+  "textures": {
+    "particle": "evasion:item/blink_phial_ii"
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/evasion/blink_phial_ii"
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/evasion/blink_phial_ii"
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/evasion/blink_phial_ii"
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/evasion/blink_phial_ii"
+    }
+  }
+}

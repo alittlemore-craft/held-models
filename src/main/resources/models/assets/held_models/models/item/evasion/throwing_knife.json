@@ -1,0 +1,73 @@
+{
+  "parent": "evasion:item/volume/throwing_knife",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        -8,
+        -23,
+        -32
+      ],
+      "translation": [
+        -0.3718,
+        6.3589,
+        0.2012
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -8,
+        -23,
+        -32
+      ],
+      "translation": [
+        -0.3718,
+        6.3589,
+        0.2012
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -6,
+        -32,
+        -25
+      ],
+      "translation": [
+        0.8289,
+        2.1388,
+        0.296
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -6,
+        -32,
+        -25
+      ],
+      "translation": [
+        0.8289,
+        2.1388,
+        0.296
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "evasion:item/slipstep_phial"
+    }
+  },
+  "textures": {
+    "particle": "evasion:item/slipstep_phial"
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/evasion/slipstep_phial"
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/evasion/slipstep_phial"
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/evasion/slipstep_phial"
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/evasion/slipstep_phial"
+    }
+  }
+}

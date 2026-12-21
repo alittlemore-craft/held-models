@@ -39,20 +39,28 @@ public final class HeldModelsMod {
           ResourceLocation.fromNamespaceAndPath(ID, "item/embers/steel"));
   static final ResourceLocation MODEL_PACK = ResourceLocation.fromNamespaceAndPath(ID, "models");
   static final ResourceLocation SMOKE_ARROW =
-      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "smoke_arrow");
+      ResourceLocation.fromNamespaceAndPath("evasion", "smoke_arrow");
   private static final ResourceLocation SMOKE_BOMB =
-      ResourceLocation.fromNamespaceAndPath("smoke_screens", "smoke_bomb");
+      ResourceLocation.fromNamespaceAndPath("evasion", "smoke_bomb");
   private static final Map<ResourceLocation, Category> EVASION_EQUIPMENT =
       Map.of(
-          ResourceLocation.fromNamespaceAndPath("smoke_screens", "slipstep_phial"),
+          ResourceLocation.fromNamespaceAndPath("evasion", "slipstep_phial"),
           Category.INSTRUMENTS_AND_OTHER_ITEMS,
-          ResourceLocation.fromNamespaceAndPath("smoke_screens", "throwing_knife"),
+          ResourceLocation.fromNamespaceAndPath("evasion", "revealing_powder"),
+          Category.INSTRUMENTS_AND_OTHER_ITEMS,
+          ResourceLocation.fromNamespaceAndPath("evasion", "blink_phial"),
+          Category.INSTRUMENTS_AND_OTHER_ITEMS,
+          ResourceLocation.fromNamespaceAndPath("evasion", "blink_phial_ii"),
+          Category.INSTRUMENTS_AND_OTHER_ITEMS,
+          ResourceLocation.fromNamespaceAndPath("evasion", "blink_phial_iii"),
+          Category.INSTRUMENTS_AND_OTHER_ITEMS,
+          ResourceLocation.fromNamespaceAndPath("evasion", "throwing_knife"),
           Category.WEAPONS_AND_AMMUNITION,
-          ResourceLocation.fromNamespaceAndPath("smoke_screens", "smoke_cartridge"),
+          ResourceLocation.fromNamespaceAndPath("evasion", "smoke_cartridge"),
           Category.WEAPONS_AND_AMMUNITION,
-          ResourceLocation.fromNamespaceAndPath("smoke_screens", "signal_rocket"),
+          ResourceLocation.fromNamespaceAndPath("evasion", "signal_rocket"),
           Category.WEAPONS_AND_AMMUNITION,
-          ResourceLocation.fromNamespaceAndPath("smoke_screens", "smoke_disperser"),
+          ResourceLocation.fromNamespaceAndPath("evasion", "smoke_disperser"),
           Category.WEAPONS_AND_AMMUNITION);
   static final Map<ResourceLocation, HookModel> ENDURANCE_HOOKS = enduranceHooks();
   private static final Map<ResourceLocation, Category> ENDURANCE_EQUIPMENT = enduranceEquipment();
@@ -93,7 +101,7 @@ public final class HeldModelsMod {
   static void refreshCatalogue(List<PackResources> packs) {
     var supported = new LinkedHashMap<>(VanillaHeldModels.supportedItems());
     var mods = ModList.get();
-    if (mods != null && mods.isLoaded("smoke_screens")) {
+    if (mods != null && mods.isLoaded("evasion")) {
       supported.put(SMOKE_ARROW, Category.WEAPONS_AND_AMMUNITION);
       supported.put(SMOKE_BOMB, Category.WEAPONS_AND_AMMUNITION);
       supported.putAll(EVASION_EQUIPMENT);
@@ -130,12 +138,15 @@ public final class HeldModelsMod {
           items.put(hook.item(), Category.TOOLS);
           items.put(head, Category.TOOLS);
         });
-    for (var handle :
+    for (var tool :
         List.of(
+            "climbing_rope",
+            "iron_anchor",
+            "sliding_ring",
             "grappling_hook_handle",
             "soft_grappling_hook_handle",
             "stabilizing_grappling_hook_handle")) {
-      items.put(ResourceLocation.fromNamespaceAndPath("endurance", handle), Category.TOOLS);
+      items.put(ResourceLocation.fromNamespaceAndPath("endurance", tool), Category.TOOLS);
     }
     for (var glider : List.of("basic_glider", "woven_glider", "reinforced_glider")) {
       items.put(
@@ -162,11 +173,11 @@ public final class HeldModelsMod {
     for (String path :
         List.of(
             "smoke_arrow", "smoke_bomb", "smoke_disperser", "throwing_knife", "signal_rocket")) {
-      var item = path.equals("smoke_arrow") ? SMOKE_ARROW : SMOKE_BOMB.withPath(path);
+      var item = SMOKE_BOMB.withPath(path);
       if (isEnabled(item)) {
         event.register(
             ModelResourceLocation.standalone(
-                ResourceLocation.fromNamespaceAndPath(ID, "item/smoke_screens/" + path)));
+                ResourceLocation.fromNamespaceAndPath(ID, "item/evasion/" + path)));
       }
     }
   }

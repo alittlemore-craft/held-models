@@ -39,7 +39,7 @@ import org.joml.Matrix4f;
 public final class LoadedProjectile extends BakedModelWrapper<BakedModel> {
   private static final ResourceLocation SMOKE = HeldModelsMod.SMOKE_ARROW;
   private static final ResourceLocation NOCKED =
-      ResourceLocation.parse("smoke_screens:smoke_arrow_nocked");
+      ResourceLocation.parse("evasion:smoke_arrow_nocked");
   private static final Map<ResourceLocation, ModelResourceLocation> MODELS =
       Map.of(
           ResourceLocation.withDefaultNamespace("arrow"),
@@ -51,7 +51,7 @@ public final class LoadedProjectile extends BakedModelWrapper<BakedModel> {
           ResourceLocation.withDefaultNamespace("firework_rocket"),
           id("embers/firework_rocket"),
           SMOKE,
-          id("smoke_screens/smoke_arrow"));
+          id("evasion/smoke_arrow"));
   private static final Map<Key, LoadedProjectile> CACHE = new LinkedHashMap<>();
   private final List<BakedQuad> quads;
 

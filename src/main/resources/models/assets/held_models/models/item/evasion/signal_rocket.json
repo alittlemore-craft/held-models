@@ -1,0 +1,82 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/evasion/signal_rocket/body.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "held_models:item/evasion/signal_rocket"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        -8,
+        -23,
+        -25
+      ],
+      "translation": [
+        -0.7818,
+        6.0642,
+        0.4097
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -8,
+        -23,
+        -25
+      ],
+      "translation": [
+        -0.7818,
+        6.0642,
+        0.4097
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        4,
+        -37,
+        -16
+      ],
+      "translation": [
+        0.2395,
+        1.9532,
+        0.7744
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        4,
+        -37,
+        -16
+      ],
+      "translation": [
+        0.2395,
+        1.9532,
+        0.7744
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    }
+  }
+}

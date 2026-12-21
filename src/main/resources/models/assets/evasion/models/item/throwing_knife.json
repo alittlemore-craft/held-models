@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "evasion:item/throwing_knife"
+    }
+  },
+  "textures": {
+    "particle": "evasion:item/throwing_knife"
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/evasion/throwing_knife"
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/evasion/throwing_knife"
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/evasion/throwing_knife"
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/evasion/throwing_knife"
+    }
+  }
+}

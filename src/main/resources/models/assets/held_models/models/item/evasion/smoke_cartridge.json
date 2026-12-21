@@ -1,0 +1,82 @@
+{
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/evasion/smoke_cartridge/body.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "held_models:item/evasion/smoke_cartridge"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        -12,
+        -22,
+        15
+      ],
+      "translation": [
+        -2.0193,
+        5.9597,
+        -0.0129
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -12,
+        -22,
+        15
+      ],
+      "translation": [
+        -2.0193,
+        5.9597,
+        -0.0129
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -12,
+        -22,
+        20
+      ],
+      "translation": [
+        -0.9343,
+        2.041,
+        -0.0664
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -12,
+        -22,
+        20
+      ],
+      "translation": [
+        -0.9343,
+        2.041,
+        -0.0664
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    }
+  }
+}

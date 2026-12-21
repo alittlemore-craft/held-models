@@ -1,0 +1,29 @@
+newmtl steel_dark
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/evasion/smoke_cartridge
+
+newmtl steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/evasion/smoke_cartridge
+
+newmtl edge
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/evasion/smoke_cartridge
+
+newmtl rail
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/evasion/smoke_cartridge
+
+newmtl amber_wall
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/evasion/smoke_cartridge
+
+newmtl amber_core
+Ka 0 0 0
+Kd 1 1 1
+map_Kd held_models:item/evasion/smoke_cartridge

@@ -109,15 +109,21 @@ public final class HeldModelsConfig {
       values
           .on()
           .get()
-          .forEach(
-              id -> overrides.put(ResourceLocation.parse(id), new ItemOverride(category, true)));
+          .forEach(id -> overrides.put(configuredItem(id), new ItemOverride(category, true)));
       values
           .off()
           .get()
-          .forEach(
-              id -> overrides.put(ResourceLocation.parse(id), new ItemOverride(category, false)));
+          .forEach(id -> overrides.put(configuredItem(id), new ItemOverride(category, false)));
     }
     preferences = new Preferences(disabled, overrides);
+  }
+
+  private static ResourceLocation configuredItem(String id) {
+    if (id.equals("aeroscapes_reimagine:smoke_arrow")) return HeldModelsMod.SMOKE_ARROW;
+    ResourceLocation item = ResourceLocation.parse(id);
+    return item.getNamespace().equals("smoke_screens")
+        ? ResourceLocation.fromNamespaceAndPath("evasion", item.getPath())
+        : item;
   }
 
   private static void writeValues(Preferences state) {

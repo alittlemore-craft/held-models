@@ -2,6 +2,12 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## 0.1.0.alpha.8
+
+- Evasion items keep their model settings when their IDs change.
+- Climbing rope, iron pitons, sliding rings, Revealing Powder and all three Blink Phials now have 3D models in hand.
+- Fixed flickering at the base of the two outer trident prongs.
+
 ## 0.1.0.alpha.7
 
 - The Mods screen now shows the Held Models icon.
