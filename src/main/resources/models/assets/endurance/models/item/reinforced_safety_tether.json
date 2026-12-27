@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "endurance:item/equipment/flat_generated",
+    "textures": {
+      "layer0": "endurance:item/reinforced_safety_tether"
+    }
+  },
+  "textures": {
+    "particle": "endurance:item/reinforced_safety_tether"
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/endurance/reinforced_safety_tether"
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/endurance/reinforced_safety_tether"
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/endurance/reinforced_safety_tether"
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/endurance/reinforced_safety_tether"
+    }
+  }
+}

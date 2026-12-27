@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "endurance:item/equipment/flat_generated",
+    "textures": {
+      "layer0": "endurance:item/stopper_ring"
+    }
+  },
+  "textures": {
+    "particle": "endurance:item/stopper_ring"
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/endurance/stopper_ring"
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/endurance/stopper_ring"
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/endurance/stopper_ring"
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/endurance/stopper_ring"
+    }
+  }
+}

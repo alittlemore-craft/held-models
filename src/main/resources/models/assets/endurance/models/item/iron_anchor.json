@@ -2,7 +2,7 @@
   "loader": "neoforge:separate_transforms",
   "gui_light": "front",
   "base": {
-    "parent": "minecraft:item/generated",
+    "parent": "endurance:item/equipment/flat_pick",
     "textures": {
       "layer0": "endurance:item/iron_anchor"
     }

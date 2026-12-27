@@ -53,7 +53,8 @@ public record EquipmentPaintSprites(
 
   @Override
   public void run(ResourceManager resources, Output output) {
-    output.add(sprite, loader -> compose(resources));
+    if (resources.getResource(resource.withPath(path -> "textures/" + path + ".png")).isPresent())
+      output.add(sprite, loader -> compose(resources));
   }
 
   private SpriteContents compose(ResourceManager resources) {

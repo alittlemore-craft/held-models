@@ -17,7 +17,22 @@
     "EnduranceHookMixin",
     "BucketHeldModelMixin",
     "MobBucketTypeAccess",
-    "BucketPreviewEntityAccess"
+    "BucketPreviewEntityAccess",
+    "BucketContentLightMixin",
+    "BucketArmGripMixin",
+    "HeldEquipmentGripMixin",
+    "LunchboxHeldModelMixin",
+    "AltimeterHeldModelMixin",
+    "SandpaperHeldModelMixin",
+    "DieselHeldModelMixin",
+    "CopperBucketHeldModelMixin",
+    "ModefiteTideCastMixin",
+    "TideRodPropertiesMixin",
+    "PunchyRodTypeMixin",
+    "TideRodLineMixin",
+    "FastRodCaptureMixin",
+    "ScrollFallbackModelMixin",
+    "StaffOfLifeFoilMixin"
   ],
   "injectors": {
     "defaultRequire": 1

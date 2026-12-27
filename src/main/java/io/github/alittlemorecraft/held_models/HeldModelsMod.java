@@ -63,7 +63,7 @@ public final class HeldModelsMod {
           ResourceLocation.fromNamespaceAndPath("evasion", "smoke_disperser"),
           Category.WEAPONS_AND_AMMUNITION);
   static final Map<ResourceLocation, HookModel> ENDURANCE_HOOKS = enduranceHooks();
-  private static final Map<ResourceLocation, Category> ENDURANCE_EQUIPMENT = enduranceEquipment();
+  static final Map<ResourceLocation, Category> ENDURANCE_EQUIPMENT = enduranceEquipment();
   private static final Map<ResourceLocation, ResourceLocation> EQUIPMENT_MODELS =
       Stream.concat(EVASION_EQUIPMENT.keySet().stream(), ENDURANCE_EQUIPMENT.keySet().stream())
           .collect(
@@ -79,6 +79,7 @@ public final class HeldModelsMod {
   private static BooleanSupplier masterEnabled = () -> true;
 
   public HeldModelsMod(ModContainer container) {
+    io.github.alittlemorecraft.held_models.compat.ProviderBuckets.register();
     HeldModelsConfig.register(container);
     HeldModelsConfigScreen.register(container, HeldModelsMod::masterEnabled);
   }
@@ -112,6 +113,7 @@ public final class HeldModelsMod {
             if (BuiltInRegistries.ITEM.containsKey(id)) supported.put(id, category);
           });
     }
+    ProviderItems.addInstalled(supported, BuiltInRegistries.ITEM::containsKey);
     packItems.apply(packs).forEach(supported::putIfAbsent);
     HeldModelsConfig.setSupportedItems(supported);
   }
@@ -143,6 +145,14 @@ public final class HeldModelsMod {
             "climbing_rope",
             "iron_anchor",
             "sliding_ring",
+            "climbing_pick",
+            "reinforced_climbing_pick",
+            "safety_tether",
+            "reinforced_safety_tether",
+            "zipline_trolley",
+            "reinforced_zipline_trolley",
+            "stopper_ring",
+            "copper_stopper_ring",
             "grappling_hook_handle",
             "soft_grappling_hook_handle",
             "stabilizing_grappling_hook_handle")) {
@@ -161,6 +171,8 @@ public final class HeldModelsMod {
     if (SMOKE_BOMB_MODEL.equals(resource)) return SMOKE_BOMB;
     var item = EQUIPMENT_MODELS.get(resource);
     if (item != null) return item;
+    if (ProviderItems.hasNamespace(resource.getNamespace()))
+      return ProviderItems.modelOwner(resource, ProviderItems::supports);
     return VanillaHeldModels.builtInOwner(resource);
   }
 

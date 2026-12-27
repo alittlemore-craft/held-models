@@ -313,15 +313,15 @@
       "transforms": {
         "right": {
           "scale": 1,
-          "offX": -0.7,
-          "offY": 0.2,
-          "offZ": 0.6
+          "offX": 0.065,
+          "offY": -0.035,
+          "offZ": 0.105
         },
         "left": {
           "scale": 1,
-          "offX": 0.7,
-          "offY": 0.2,
-          "offZ": 0.6
+          "offX": -0.065,
+          "offY": -0.035,
+          "offZ": 0.105
         }
       }
     },

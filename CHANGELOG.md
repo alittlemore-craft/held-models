@@ -2,6 +2,15 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## 0.1.0.alpha.9
+
+- Held Models automatically adds 3D hand models for 739 items from 65 projects when the corresponding mods are installed. These models also work outside Aeroscapes Reimagine.
+- With Punchy, disabling a 3D model restores the original hand position and item angle. The brush no longer fills the view.
+- Added optional 3D hand models for both variants of the Endurance climbing pick, safety tether, zipline trolley and stopper ring. Each item has its own setting under Tools.
+- Flat iron pitons now use the same grip as climbing picks in either hand.
+- Fixed broken edges on Terminite gear and adjusted the colors and highlights on diamond Cincinnasite, Flaming Ruby and Nether Ruby tools.
+- Smoothed the sides of Tide swordfish and sailfish. Watch faces and instrument dials now fit inside their cases.
+
 ## 0.1.0.alpha.8
 
 - Evasion items keep their model settings when their IDs change.

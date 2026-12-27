@@ -15,7 +15,22 @@ base { archivesName = "$modId-neoforge-$minecraftVersion" }
 
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 
-repositories { mavenCentral() }
+repositories {
+  mavenCentral()
+  exclusiveContent {
+    forRepository { maven("https://api.modrinth.com/maven") }
+    filter { includeGroup("maven.modrinth") }
+  }
+}
+
+dependencies {
+  compileOnly("maven.modrinth:irons-spells-n-spellbooks:slKLosTb") { isTransitive = false }
+  compileOnly("maven.modrinth:tide:1ki6UyqV") { isTransitive = false }
+  compileOnly("maven.modrinth:teallib:lZTBRemW") { isTransitive = false }
+  compileOnly("maven.modrinth:naturalist:9Yn8ig4c") { isTransitive = false }
+  compileOnly("maven.modrinth:createfluidlogistic:HiLD5edv") { isTransitive = false }
+  compileOnly("maven.modrinth:punchy-fpa:83nCNSX4") { isTransitive = false }
+}
 
 neoForge {
   enable {
@@ -58,3 +73,17 @@ tasks.jar {
   isReproducibleFileOrder = true
   from("LICENSE") { into("META-INF") }
 }
+
+val regression =
+  sourceSets.create("regression") {
+    compileClasspath += sourceSets.main.get().output + sourceSets.main.get().compileClasspath
+    runtimeClasspath += sourceSets.main.get().runtimeClasspath
+  }
+
+val climbingModelsTest =
+  tasks.register<JavaExec>("climbingModelsTest") {
+    classpath = regression.runtimeClasspath
+    mainClass = "io.github.alittlemorecraft.held_models.ClimbingModelsTest"
+  }
+
+tasks.check { dependsOn(climbingModelsTest) }

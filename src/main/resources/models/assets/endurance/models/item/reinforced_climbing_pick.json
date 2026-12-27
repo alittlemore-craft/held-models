@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "endurance:item/equipment/flat_pick",
+    "textures": {
+      "layer0": "endurance:item/reinforced_climbing_pick"
+    }
+  },
+  "textures": {
+    "particle": "endurance:item/reinforced_climbing_pick"
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "held_models:item/endurance/reinforced_climbing_pick"
+    },
+    "firstperson_lefthand": {
+      "parent": "held_models:item/endurance/reinforced_climbing_pick"
+    },
+    "thirdperson_righthand": {
+      "parent": "held_models:item/endurance/reinforced_climbing_pick"
+    },
+    "thirdperson_lefthand": {
+      "parent": "held_models:item/endurance/reinforced_climbing_pick"
+    }
+  }
+}

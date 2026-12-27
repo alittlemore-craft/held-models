@@ -1,0 +1,42 @@
+Optional equipment models
+
+The hand meshes, material textures and renderer adapters originate in
+Aeroscapes Reimagine. Its equipment generators are maintained at
+https://github.com/alittlemore-craft/aeroscapes-reimagine/tree/main/mods/aeroscapes-reimagine/src/policy/java/dev/aeroscapes/aquatic
+The project licenses its own work under GPL-3.0-or-later. Original artwork
+and adapted model data retain the following terms. Provider archives remain
+separate. References to native icons, entity renderers and block textures
+resolve against the installed mods.
+
+Create Big Cannons 5.11.7, Cannoneers of Create
+https://modrinth.com/mod/create-big-cannons/version/bOiDu0LS
+The worm retains the native model for non-hand views. Its held version
+adds an extracting head and uses a palette derived from native artwork.
+The native model and derived artwork retain CC BY-NC-SA 4.0 terms.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Create: Diesel Generators 1.21.1-1.3.15, George VI
+https://modrinth.com/mod/create-diesel-generators/version/UoPH8lO1
+The hand models adapt the tool artwork for the original item states.
+See META-INF/licenses/Create-Diesel-Generators-MIT.txt.
+
+Joy of Painting 1.21.1-2.0.1, Xerca / Ercan Serteli
+https://modrinth.com/mod/joy-of-painting/version/73U02HbA
+The hand meshes adapt the native easel construction, palette outline and
+paint positions under GPL-3.0-or-later. The original mod supplies the live
+canvas renderer. See META-INF/LICENSE and the upstream source at
+https://github.com/ercanserteli/xercamods/tree/d88bf6577846c505cd142ffd77eec04a11eb276d
+
+Nutritional Balance 1.21.1-7.0.3, Danny and contributors
+https://www.curseforge.com/minecraft/mc-mods/nutritional-balance/files/7980604
+The lunch box display transforms adapt the native item definition under
+GPL-3.0-only. See META-INF/LICENSE and the upstream source at
+https://github.com/dannydjdk/Nutritional-Balance/tree/fce213e966b395b16ae30a801a19a37f6a73da50
+
+Container material palettes also use color references from Create:
+FluidLogistics 1.3.2 (Yision), Create: Metallurgy 1.0.3 (Luc_Creeper74),
+Create: Steam Powered 3.2.1 (TeamMoeg, tilera and contributors,
+GPL-3.0-or-later), and Vintage Improvements SSW Edition 1.21.1-0.0.0.8
+(Negodya1, SSWTLZZ69 and contributors). Vintage Improvements lists
+LGPL-2.1 on CurseForge and MIT in its mod descriptor. Both declarations
+are preserved. See META-INF/LICENSE and the notices in META-INF/licenses.

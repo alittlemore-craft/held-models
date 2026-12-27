@@ -1,0 +1,12 @@
+{
+  "itemSpecific": {
+    "immersive_weathering:ice_sickle": {
+      "customAnimation": [
+        {
+          "type": "attack",
+          "var_1": "aeroscapes_short_blade_slash"
+        }
+      ]
+    }
+  }
+}
