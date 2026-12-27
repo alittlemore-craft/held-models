@@ -2,10 +2,14 @@
 
 Held Models gives tools, weapons and instruments 3D models in either hand while keeping their familiar inventory icons.
 
-![A golden axe, a mace, an axolotl bucket and a Totem of Undying held with flat models](media/flat-items.png)
-![The same four items in 3D, with the axolotl visible inside the bucket](media/held-items.png)
+![The flat bow drawn in first person](media/original.webp)
+![A 3D bow drawn from the same viewpoint](media/draw.webp)
 
-*The same four items without Held Models (top) and with it installed (bottom). Both rows use [Punchy](https://modrinth.com/mod/punchy-fpa) for the hands.*
+*The bow with its 3D model switched off (top) and on (bottom). [Punchy](https://modrinth.com/mod/punchy-fpa) animates both draws.*
+
+[Compare flat and 3D items](https://alittlemore-craft.github.io/docs/en/mods/held-models/gallery/) · [Illustrated updates](https://alittlemore-craft.github.io/docs/en/mods/held-models/changelog/)
+
+Want just the bow in 3D? Open [Settings](https://alittlemore-craft.github.io/docs/en/mods/held-models/#settings), turn off the weapons category and switch `minecraft:bow` back on.
 
 ## Features
 
